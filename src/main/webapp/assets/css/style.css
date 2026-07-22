@@ -1,0 +1,438 @@
+/* =====================================================================
+   Zeal Education Manager - Scholarly Theme (Reference Design)
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-main: #ffffff;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    
+    --sidebar-width: 250px;
+    --sidebar-bg: #ffffff;
+    --sidebar-hover: #f3f4f6;
+    
+    --brand-dark: #111827;
+    
+    --pastel-yellow: #fde68a;
+    --pastel-pink: #fbcfe8;
+    --pastel-purple: #e9d5ff;
+    
+    --accent-blue: #4f46e5;
+    
+    --border-soft: #e5e7eb;
+}
+
+body {
+    background-color: var(--bg-main);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Login Page (Split Layout) ---------- */
+.login-split {
+    display: flex;
+    min-height: 100vh;
+    background: #ffffff;
+}
+
+.login-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.login-left h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.login-left p {
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+}
+
+.login-form .form-control {
+    border: none;
+    border-bottom: 2px solid var(--border-soft);
+    border-radius: 0;
+    padding: 0.75rem 0;
+    margin-bottom: 1.5rem;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.login-form .form-control:focus {
+    box-shadow: none;
+    border-color: var(--accent-blue);
+}
+
+.login-form label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.login-form .forgot-link {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: underline;
+    display: block;
+    margin-bottom: 2.5rem;
+}
+
+.btn-login {
+    background-color: var(--accent-blue);
+    color: white;
+    border-radius: 12px;
+    padding: 1rem;
+    font-weight: 600;
+    width: 100%;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+    background-color: #4338ca;
+    transform: translateY(-1px);
+}
+
+.login-right {
+    flex: 1;
+    background-color: var(--accent-blue);
+    border-radius: 30px;
+    margin: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-right h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    z-index: 2;
+}
+
+.login-right p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    z-index: 2;
+}
+
+.login-illustration {
+    width: 80%;
+    max-width: 500px;
+    margin-bottom: 2rem;
+    z-index: 2;
+}
+
+/* ---------- Sidebar Layout ---------- */
+.zeal-sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    background: var(--sidebar-bg);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 2rem 1.5rem;
+    z-index: 1000;
+    border-right: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+}
+
+.zeal-sidebar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.zeal-sidebar .brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--brand-dark);
+    margin-bottom: 2rem;
+}
+
+.zeal-sidebar .menu-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.zeal-sidebar .nav-link {
+    color: var(--text-muted);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.zeal-sidebar .nav-link i {
+    font-size: 1.1rem;
+}
+
+.zeal-sidebar .nav-link:hover,
+.zeal-sidebar .nav-link.active {
+    background: var(--sidebar-hover);
+    color: var(--brand-dark);
+    font-weight: 600;
+}
+
+.sidebar-quick-add {
+    margin-top: auto;
+    background: #f9fafb;
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.sidebar-quick-add p {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.btn-dark-rounded {
+    background: var(--brand-dark);
+    color: white;
+    border-radius: 50px;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: 100%;
+    border: none;
+    transition: background 0.2s;
+}
+
+.btn-dark-rounded:hover {
+    background: #000;
+    color: white;
+}
+
+/* ---------- Topbar + Content Layout ---------- */
+
+/* Page fade-in animation for smooth transitions */
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.zeal-content {
+    margin-left: var(--sidebar-width);
+    padding: 1.5rem 2.5rem 3rem;
+    animation: pageIn 0.35s ease forwards;
+}
+
+.zeal-topbar {
+    margin-left: var(--sidebar-width);   /* KEY FIX: align with content, not behind sidebar */
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-soft);
+    padding: 1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.topbar-search {
+    background: #f3f4f6;
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 300px;
+}
+
+.topbar-search input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.9rem;
+    width: 100%;
+}
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-pill {
+    background: #f3f4f6;
+    border-radius: 50px;
+    padding: 0.4rem 1rem 0.4rem 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.profile-pill .avatar {
+    width: 32px;
+    height: 32px;
+    background: #d1d5db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+/* ---------- Dashboard Pastel Cards ---------- */
+.scholarly-card {
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: none;
+}
+
+.bg-pastel-yellow { background-color: var(--pastel-yellow); color: #854d0e; }
+.bg-pastel-pink { background-color: var(--pastel-pink); color: #9d174d; }
+.bg-pastel-purple { background-color: var(--pastel-purple); color: #5b21b6; }
+.bg-white-card { background-color: #ffffff; border: 1px solid var(--border-soft); }
+
+.stat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.stat-header i {
+    background: rgba(0,0,0,0.1);
+    padding: 0.3rem 0.4rem;
+    border-radius: 8px;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    color: var(--brand-dark);
+}
+
+.stat-subtext {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Utilities */
+.text-dark { color: var(--brand-dark) !important; }
+.border-0 { border: none !important; }
+
+/* Existing Table Adjustments for light theme */
+.table-modern {
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: -8px;
+}
+.table-modern th {
+    border: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: none;
+    padding: 0.5rem 1rem;
+}
+.table-modern tbody tr {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+.table-modern td {
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 1rem;
+    vertical-align: middle;
+}
+.table-modern td:first-child {
+    border-left: 1px solid var(--border-soft);
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+.table-modern td:last-child {
+    border-right: 1px solid var(--border-soft);
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* Minimal Badges */
+.badge-modern {
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+.badge-success { background: #dcfce7; color: #166534; }
+.badge-primary { background: #e0e7ff; color: #3730a3; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+
+/* ---------- Global Buttons & Inputs ---------- */
+.btn { border-radius: 10px; font-weight: 500; transition: all 0.2s ease; }
+.btn-primary { background: #4f46e5; border-color: #4f46e5; }
+.btn-primary:hover { background: #4338ca; border-color: #4338ca; transform: translateY(-1px); }
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    padding: 0.6rem 1rem;
+    transition: all 0.2s ease;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    :root { --sidebar-width: 220px; }
+}
+
+@media (max-width: 768px) {
+    .zeal-sidebar {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+        padding: 1rem;
+    }
+    .zeal-content, .zeal-topbar {
+        margin-left: 0;
+    }
+    .topbar-search {
+        width: 180px;
+    }
+}
